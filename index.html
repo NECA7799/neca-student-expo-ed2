@@ -971,10 +971,12 @@
   </div>
 
   <script>
-    const SUPABASE_URL = 'https://YOUR-PROJECT-ID.supabase.co';
+    const SUPABASE_URL = 'https://fycyqprjrbjeppeycusy.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_955FIrPf_XzjJEO_GzSEpA_0h1UpHJ_';
     const ADMIN_PASSWORD = 'NECA2026';
     const MEDIA_BUCKET = 'expo-media';
+
+    const DEFAULT_MEDIA_URLS = {};
 
     const MEDIA_SLOTS = [
       { key: 'hero', label: 'Hero Photo (Right Card)', width: 800, height: 880, frameW: 210, frameH: 231, ratioText: '4 : 4.4' },
@@ -1033,6 +1035,10 @@
     }
 
     async function loadSavedMedia() {
+      Object.entries(DEFAULT_MEDIA_URLS).forEach(([slotKey, url]) => {
+        applySlotUrl(slotKey, url);
+      });
+
       if (!isSupabaseConfigured()) return;
 
       try {
@@ -1046,7 +1052,7 @@
           applySlotUrl(row.slot_key, row.image_url);
         });
       } catch (_) {
-        // Keep placeholders visible when offline or unconfigured
+        // Keep defaults or placeholders visible when offline
       }
     }
 
