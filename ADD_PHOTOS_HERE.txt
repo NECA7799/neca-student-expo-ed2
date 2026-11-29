@@ -1,0 +1,1 @@
+Place all hero, carousel, and sponsor images in this public/ folder.
