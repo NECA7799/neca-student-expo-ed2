@@ -1413,4 +1413,163 @@
         receiptContainer.classList.remove('hidden');
         receiptContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
       } catch (err) {
-        formError.textContent
+        formError.textContent = 'Database Error: ' + (err.message || 'Could not save application.');
+        formError.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtnText.textContent = 'Submit Student Application';
+      }
+    });
+
+    document.getElementById('register-another-btn').addEventListener('click', () => {
+      form.reset();
+      receiptContainer.classList.add('hidden');
+      formCard.classList.remove('hidden');
+    });
+
+    // Admin Gate -> Admin Page View
+    const adminModal = document.getElementById('admin-modal');
+    const adminLoginView = document.getElementById('admin-login-view');
+    const adminDashboardView = document.getElementById('admin-dashboard-view');
+    const adminForm = document.getElementById('admin-password-form');
+    const adminPasswordInput = document.getElementById('admin-password');
+    const adminLoginError = document.getElementById('admin-login-error');
+
+    const tabExcelBtn = document.getElementById('tab-excel-btn');
+    const tabPhotosBtn = document.getElementById('tab-photos-btn');
+    const adminExcelPanel = document.getElementById('admin-excel-panel');
+    const adminPhotosPanel = document.getElementById('admin-photos-panel');
+
+    const excelStatusMsg = document.getElementById('excel-status-msg');
+    const adminDownloadExcelBtn = document.getElementById('admin-download-excel-btn');
+    const adminDownloadExcelText = document.getElementById('admin-download-excel-text');
+
+    function switchAdminTab(tab) {
+      if (tab === 'photos') {
+        tabPhotosBtn.className = 'py-2.5 px-3 rounded-xl bg-gold-500 text-royal-950 text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2';
+        tabExcelBtn.className = 'py-2.5 px-3 rounded-xl bg-royal-900 border border-gold-500/35 text-gold-300 text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2';
+        adminPhotosPanel.classList.remove('hidden');
+        adminExcelPanel.classList.add('hidden');
+        populateSlotSelectAndList();
+        syncCropFrameToSlot();
+        renderCropPreview();
+      } else {
+        tabExcelBtn.className = 'py-2.5 px-3 rounded-xl bg-gold-500 text-royal-950 text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2';
+        tabPhotosBtn.className = 'py-2.5 px-3 rounded-xl bg-royal-900 border border-gold-500/35 text-gold-300 text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2';
+        adminExcelPanel.classList.remove('hidden');
+        adminPhotosPanel.classList.add('hidden');
+      }
+    }
+
+    function showAdminLogin() {
+      adminLoginError.classList.add('hidden');
+      excelStatusMsg.classList.add('hidden');
+      photoUploadStatus.classList.add('hidden');
+      adminForm.reset();
+      adminLoginView.classList.remove('hidden');
+      adminDashboardView.classList.add('hidden');
+    }
+
+    document.getElementById('open-admin-btn').addEventListener('click', () => {
+      showAdminLogin();
+      adminModal.classList.remove('hidden');
+      setTimeout(() => adminPasswordInput.focus(), 50);
+    });
+
+    document.getElementById('admin-logout-btn').addEventListener('click', showAdminLogin);
+
+    document.getElementById('close-admin-modal').addEventListener('click', () => {
+      adminModal.classList.add('hidden');
+    });
+
+    adminForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const enteredPassword = adminPasswordInput.value.trim();
+      adminLoginError.classList.add('hidden');
+
+      if (enteredPassword !== ADMIN_PASSWORD) {
+        adminLoginError.textContent = 'Incorrect password.';
+        adminLoginError.classList.remove('hidden');
+        return;
+      }
+
+      adminLoginView.classList.add('hidden');
+      adminDashboardView.classList.remove('hidden');
+      switchAdminTab('photos');
+    });
+
+    tabExcelBtn.addEventListener('click', () => switchAdminTab('excel'));
+    tabPhotosBtn.addEventListener('click', () => switchAdminTab('photos'));
+
+    adminDownloadExcelBtn.addEventListener('click', async () => {
+      excelStatusMsg.classList.add('hidden');
+
+      if (!isSupabaseConfigured()) {
+        excelStatusMsg.textContent = 'Please set your SUPABASE_URL in index.html first.';
+        excelStatusMsg.className = 'text-xs rounded-lg px-3 py-2 bg-rose-500/15 border border-rose-500/30 text-rose-300';
+        excelStatusMsg.classList.remove('hidden');
+        return;
+      }
+
+      adminDownloadExcelBtn.disabled = true;
+      adminDownloadExcelText.textContent = 'Downloading...';
+
+      try {
+        const { data, error } = await supabaseClient
+          .from('expo_applications')
+          .select('application_id, student_name, student_phone, address, college_name, branch, created_at')
+          .order('created_at', { ascending: false });
+
+        if (error) throw error;
+
+        if (!data || data.length === 0) {
+          excelStatusMsg.textContent = 'No student records found to export.';
+          excelStatusMsg.className = 'text-xs rounded-lg px-3 py-2 bg-rose-500/15 border border-rose-500/30 text-rose-300';
+          excelStatusMsg.classList.remove('hidden');
+          return;
+        }
+
+        const excelRows = data.map((row, index) => ({
+          'S.No': index + 1,
+          'Application ID': row.application_id,
+          'Student Name': row.student_name,
+          'Student Phone Number': row.student_phone,
+          'Address': row.address,
+          'College Name': row.college_name,
+          'Branch / Stream': row.branch,
+          'Submitted At': new Date(row.created_at).toLocaleString('en-IN')
+        }));
+
+        const worksheet = XLSX.utils.json_to_sheet(excelRows);
+        worksheet['!cols'] = [
+          { wch: 6 },
+          { wch: 18 },
+          { wch: 24 },
+          { wch: 18 },
+          { wch: 28 },
+          { wch: 32 },
+          { wch: 22 },
+          { wch: 22 }
+        ];
+
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, 'Student Applications');
+
+        const fileName = `NECA_Student_Expo_Ed2_${new Date().toISOString().slice(0, 10)}.xlsx`;
+        XLSX.writeFile(workbook, fileName);
+
+        excelStatusMsg.textContent = 'Excel file downloaded.';
+        excelStatusMsg.className = 'text-xs rounded-lg px-3 py-2 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300';
+        excelStatusMsg.classList.remove('hidden');
+      } catch (err) {
+        excelStatusMsg.textContent = err.message || 'Could not download Excel file.';
+        excelStatusMsg.className = 'text-xs rounded-lg px-3 py-2 bg-rose-500/15 border border-rose-500/30 text-rose-300';
+        excelStatusMsg.classList.remove('hidden');
+      } finally {
+        adminDownloadExcelBtn.disabled = false;
+        adminDownloadExcelText.textContent = 'Download Excel (.xlsx)';
+      }
+    });
+  </script>
+</body>
+</html>
