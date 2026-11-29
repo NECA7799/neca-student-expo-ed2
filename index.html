@@ -135,6 +135,7 @@
   <!-- CLEAN TOP NAVIGATION BAR -->
   <header class="sticky top-0 z-50 w-full bg-royal-950/90 backdrop-blur-md border-b border-gold-500/20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Identity -->
       <a href="#home" class="flex items-center gap-3 min-w-0">
         <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 p-[1.5px] shrink-0 shadow-lg">
           <div class="w-full h-full bg-royal-950 rounded-[10px] flex items-center justify-center">
@@ -147,6 +148,7 @@
         </div>
       </a>
 
+      <!-- Desktop Navigation -->
       <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
         <a href="#home" class="hover:text-gold-400 transition-colors">Overview</a>
         <a href="#gallery" class="hover:text-gold-400 transition-colors">Highlights</a>
@@ -155,6 +157,7 @@
         <a href="#venue" class="hover:text-gold-400 transition-colors">Venue</a>
       </nav>
 
+      <!-- Mobile Hamburger Button -->
       <div class="flex items-center md:hidden">
         <button id="mobile-menu-btn" aria-label="Toggle navigation menu" class="p-2 rounded-lg text-slate-300 hover:text-gold-400 border border-white/10">
           <i data-lucide="menu" class="w-5 h-5"></i>
@@ -162,6 +165,7 @@
       </div>
     </div>
 
+    <!-- Mobile Dropdown Menu -->
     <div id="mobile-menu" class="hidden md:hidden bg-royal-900 border-b border-gold-500/20 px-4 pt-2 pb-5 space-y-2">
       <a href="#home" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-royal-800 hover:text-gold-400 text-sm font-medium">Overview</a>
       <a href="#gallery" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-royal-800 hover:text-gold-400 text-sm font-medium">Expo Highlights</a>
@@ -176,6 +180,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
         
+        <!-- Left Content Column -->
         <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-300 text-xs sm:text-sm font-semibold tracking-wide">
             <i data-lucide="award" class="w-4 h-4 text-gold-400 shrink-0"></i>
@@ -191,6 +196,7 @@
             Organized by the <strong class="text-white font-semibold">National Educational Consultants Association (NECA)</strong> — connecting <strong class="text-gold-300">2,000+ Associates</strong>, <strong class="text-gold-300">150+ Universities & Colleges</strong>, and <strong class="text-gold-300">4,000+ Students</strong> for direct interaction and career guidance.
           </p>
 
+          <!-- Event Date & Venue Cards -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-xl mx-auto lg:mx-0 pt-1">
             <div class="royal-card rounded-xl p-4 flex items-center gap-3.5 text-left">
               <div class="w-11 h-11 rounded-lg bg-gold-500/15 border border-gold-500/30 flex items-center justify-center shrink-0">
@@ -215,6 +221,7 @@
             </div>
           </div>
 
+          <!-- Key Impact Counters -->
           <div class="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-xl mx-auto lg:mx-0 pt-3">
             <div class="bg-royal-900/80 border border-white/10 rounded-xl p-3 sm:p-4 text-center">
               <span class="block font-display font-bold text-xl sm:text-2xl text-gold-400">4,000+</span>
@@ -231,8 +238,11 @@
           </div>
         </div>
 
+        <!-- Right Transparent Photo Column (Details strictly ABOVE photo, ZERO overlay on photo) -->
         <div class="lg:col-span-5 flex flex-col items-center">
           <div class="w-full max-w-[440px]">
+            
+            <!-- Event Details Strip Placed Above the Transparent Photo -->
             <div class="mb-4 rounded-2xl bg-royal-900/95 border border-gold-500/35 p-4 shadow-xl">
               <div class="flex items-center justify-between border-b border-white/10 pb-2.5 mb-2.5">
                 <div class="flex items-center gap-2">
@@ -261,21 +271,23 @@
               </div>
             </div>
 
+            <!-- Transparent PNG Hero Photo Slot (Completely Clean — No Overlay) -->
             <div class="relative rounded-3xl bg-gradient-to-b from-royal-800/45 via-royal-900/65 to-royal-950 border border-gold-500/30 p-3 sm:p-4 shadow-2xl">
               <div class="relative w-full aspect-[4/4.4] rounded-2xl overflow-hidden flex items-end justify-center bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.16)_0%,transparent_70%)]">
                 <img 
-                  src="./hero-transparent.png" 
+                  src="/hero-transparent.png" 
                   alt="Andhra Pradesh Biggest Student Expo Edition 2"
                   class="w-full h-full object-contain object-bottom relative z-10"
                   onerror="this.style.display='none'; document.getElementById('hero-photo-placeholder').classList.remove('hidden');"
                 />
                 
+                <!-- Fallback Dimension Guide Placeholder until /public/hero-transparent.png is uploaded -->
                 <div id="hero-photo-placeholder" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-6 border-2 border-dashed border-gold-500/40 rounded-2xl m-2 bg-royal-950/75">
                   <div class="w-14 h-14 rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center mb-3">
                     <i data-lucide="image-plus" class="w-7 h-7 text-gold-400"></i>
                   </div>
                   <p class="font-display font-bold text-gold-300 text-sm tracking-wide">TRANSPARENT HERO PHOTO SLOT</p>
-                  <p class="text-xs text-slate-300 mt-1.5">Add file: <code class="text-gold-400 bg-royal-900 px-1.5 py-0.5 rounded">public/hero-transparent.png</code></p>
+                  <p class="text-xs text-slate-300 mt-1.5">Add file: <code class="text-gold-400 bg-royal-900 px-1.5 py-0.5 rounded">/public/hero-transparent.png</code></p>
                   <p class="text-[11px] text-slate-400 mt-1">Recommended Size: <strong class="text-white">800 × 900 px</strong> (PNG Transparent)</p>
                 </div>
               </div>
@@ -306,15 +318,17 @@
         </div>
       </div>
 
+      <!-- Carousel Viewport -->
       <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden gold-border-glow bg-royal-950">
         <div id="carousel-track" class="flex transition-transform duration-500 ease-out">
           
+          <!-- Slide 1 -->
           <div class="w-full shrink-0 relative aspect-[16/10] sm:aspect-[16/8.2] bg-royal-900">
-            <img src="./carousel-1.jpg" alt="NECA Expo Highlight 1" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <img src="/carousel-1.jpg" alt="NECA Expo Highlight 1" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
             <div class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-gradient-to-br from-royal-900 via-royal-800 to-royal-950">
               <i data-lucide="image" class="w-10 h-10 text-gold-400 mb-2"></i>
               <p class="font-display font-bold text-gold-300 text-sm sm:text-base">CAROUSEL SLIDE 1</p>
-              <p class="text-xs text-slate-300 mt-1">Place image at <code class="text-gold-400">public/carousel-1.jpg</code> • Size: <strong>1600 × 900 px</strong></p>
+              <p class="text-xs text-slate-300 mt-1">Place image at <code class="text-gold-400">/public/carousel-1.jpg</code> • Size: <strong>1600 × 900 px</strong></p>
             </div>
             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-royal-950 via-royal-950/75 to-transparent p-4 sm:p-7">
               <span class="inline-block px-2.5 py-0.5 rounded bg-gold-500 text-royal-950 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-1.5">Grand Inauguration</span>
@@ -323,12 +337,13 @@
             </div>
           </div>
 
+          <!-- Slide 2 -->
           <div class="w-full shrink-0 relative aspect-[16/10] sm:aspect-[16/8.2] bg-royal-900">
-            <img src="./carousel-2.jpg" alt="NECA Expo Highlight 2" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <img src="/carousel-2.jpg" alt="NECA Expo Highlight 2" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
             <div class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-gradient-to-br from-royal-900 via-royal-800 to-royal-950">
               <i data-lucide="image" class="w-10 h-10 text-gold-400 mb-2"></i>
               <p class="font-display font-bold text-gold-300 text-sm sm:text-base">CAROUSEL SLIDE 2</p>
-              <p class="text-xs text-slate-300 mt-1">Place image at <code class="text-gold-400">public/carousel-2.jpg</code> • Size: <strong>1600 × 900 px</strong></p>
+              <p class="text-xs text-slate-300 mt-1">Place image at <code class="text-gold-400">/public/carousel-2.jpg</code> • Size: <strong>1600 × 900 px</strong></p>
             </div>
             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-royal-950 via-royal-950/75 to-transparent p-4 sm:p-7">
               <span class="inline-block px-2.5 py-0.5 rounded bg-gold-500 text-royal-950 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-1.5">4,000+ Student Footfall</span>
@@ -337,12 +352,13 @@
             </div>
           </div>
 
+          <!-- Slide 3 -->
           <div class="w-full shrink-0 relative aspect-[16/10] sm:aspect-[16/8.2] bg-royal-900">
-            <img src="./carousel-3.jpg" alt="NECA Expo Highlight 3" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <img src="/carousel-3.jpg" alt="NECA Expo Highlight 3" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
             <div class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-gradient-to-br from-royal-900 via-royal-800 to-royal-950">
               <i data-lucide="image" class="w-10 h-10 text-gold-400 mb-2"></i>
               <p class="font-display font-bold text-gold-300 text-sm sm:text-base">CAROUSEL SLIDE 3</p>
-              <p class="text-xs text-slate-300 mt-1">Place image at <code class="text-gold-400">public/carousel-3.jpg</code> • Size: <strong>1600 × 900 px</strong></p>
+              <p class="text-xs text-slate-300 mt-1">Place image at <code class="text-gold-400">/public/carousel-3.jpg</code> • Size: <strong>1600 × 900 px</strong></p>
             </div>
             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-royal-950 via-royal-950/75 to-transparent p-4 sm:p-7">
               <span class="inline-block px-2.5 py-0.5 rounded bg-gold-500 text-royal-950 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-1.5">150+ Institutions</span>
@@ -351,12 +367,13 @@
             </div>
           </div>
 
+          <!-- Slide 4 -->
           <div class="w-full shrink-0 relative aspect-[16/10] sm:aspect-[16/8.2] bg-royal-900">
-            <img src="./carousel-4.jpg" alt="NECA Expo Highlight 4" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <img src="/carousel-4.jpg" alt="NECA Expo Highlight 4" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
             <div class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-gradient-to-br from-royal-900 via-royal-800 to-royal-950">
               <i data-lucide="image" class="w-10 h-10 text-gold-400 mb-2"></i>
               <p class="font-display font-bold text-gold-300 text-sm sm:text-base">CAROUSEL SLIDE 4</p>
-              <p class="text-xs text-slate-300 mt-1">Place image at <code class="text-gold-400">public/carousel-4.jpg</code> • Size: <strong>1600 × 900 px</strong></p>
+              <p class="text-xs text-slate-300 mt-1">Place image at <code class="text-gold-400">/public/carousel-4.jpg</code> • Size: <strong>1600 × 900 px</strong></p>
             </div>
             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-royal-950 via-royal-950/75 to-transparent p-4 sm:p-7">
               <span class="inline-block px-2.5 py-0.5 rounded bg-gold-500 text-royal-950 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-1.5">Consultant Networking</span>
@@ -367,6 +384,7 @@
 
         </div>
 
+        <!-- Carousel Dots -->
         <div class="absolute bottom-3 right-4 sm:bottom-6 sm:right-7 flex items-center gap-2 z-20">
           <button class="carousel-dot w-6 h-2 rounded-full bg-gold-400 transition-all" data-index="0" aria-label="Slide 1"></button>
           <button class="carousel-dot w-2 h-2 rounded-full bg-white/40 transition-all" data-index="1" aria-label="Slide 2"></button>
@@ -377,7 +395,7 @@
     </div>
   </section>
 
-  <!-- PREMIUM SPONSORS SHOWCASE -->
+  <!-- PREMIUM SPONSORS SHOWCASE (3 TIERS: MAIN SPONSOR, CO-SPONSORS, GOLDEN SPONSORS) -->
   <section id="sponsors" class="py-14 sm:py-20 border-b border-gold-500/15">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-12">
@@ -397,10 +415,10 @@
         <div class="max-w-2xl mx-auto rounded-3xl p-[1.5px] bg-gradient-to-r from-gold-600 via-gold-300 to-gold-600 shadow-[0_20px_50px_-15px_rgba(212,175,55,0.35)]">
           <div class="bg-royal-900 rounded-[22px] p-6 sm:p-9 text-center">
             <div class="w-48 h-24 sm:w-56 sm:h-28 mx-auto rounded-2xl bg-white p-3 flex items-center justify-center shadow-inner mb-5">
-              <img src="./sponsor-audisankara.png" alt="Audisankara University Logo" class="max-w-full max-h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <img src="/sponsor-audisankara.png" alt="Audisankara University Logo" class="max-w-full max-h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
               <div class="hidden text-center">
                 <span class="block font-display font-extrabold text-royal-950 text-lg tracking-wide">AUDISANKARA</span>
-                <span class="block text-[10px] font-bold text-gold-700 uppercase">Logo: public/sponsor-audisankara.png (400×200)</span>
+                <span class="block text-[10px] font-bold text-gold-700 uppercase">Logo: /public/sponsor-audisankara.png (400×200)</span>
               </div>
             </div>
             <span class="inline-block px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-xs font-semibold mb-2">Title Partner • Edition 2</span>
@@ -419,12 +437,13 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Co-Sponsor 1 -->
           <div class="royal-card rounded-2xl p-5 text-center flex flex-col items-center justify-between">
             <div class="w-full h-24 rounded-xl bg-white p-3 flex items-center justify-center mb-4">
-              <img src="./sponsor-rpsarathy.png" alt="R.P. Sarathy Institute of Technology" class="max-w-full max-h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <img src="/sponsor-rpsarathy.png" alt="R.P. Sarathy Institute of Technology" class="max-w-full max-h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
               <div class="hidden text-center">
                 <span class="block font-display font-bold text-royal-950 text-sm">RP SARATHY</span>
-                <span class="block text-[9px] text-slate-600">public/sponsor-rpsarathy.png</span>
+                <span class="block text-[9px] text-slate-600">/public/sponsor-rpsarathy.png</span>
               </div>
             </div>
             <div>
@@ -433,12 +452,13 @@
             </div>
           </div>
 
+          <!-- Co-Sponsor 2 -->
           <div class="royal-card rounded-2xl p-5 text-center flex flex-col items-center justify-between">
             <div class="w-full h-24 rounded-xl bg-white p-3 flex items-center justify-center mb-4">
-              <img src="./sponsor-prathyusha.png" alt="Prathyusha Engineering College" class="max-w-full max-h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <img src="/sponsor-prathyusha.png" alt="Prathyusha Engineering College" class="max-w-full max-h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
               <div class="hidden text-center">
                 <span class="block font-display font-bold text-royal-950 text-sm">PRATHYUSHA</span>
-                <span class="block text-[9px] text-slate-600">public/sponsor-prathyusha.png</span>
+                <span class="block text-[9px] text-slate-600">/public/sponsor-prathyusha.png</span>
               </div>
             </div>
             <div>
@@ -447,12 +467,13 @@
             </div>
           </div>
 
+          <!-- Co-Sponsor 3 -->
           <div class="royal-card rounded-2xl p-5 text-center flex flex-col items-center justify-between">
             <div class="w-full h-24 rounded-xl bg-white p-3 flex items-center justify-center mb-4">
-              <img src="./sponsor-joy.png" alt="Joy University" class="max-w-full max-h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <img src="/sponsor-joy.png" alt="Joy University" class="max-w-full max-h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
               <div class="hidden text-center">
                 <span class="block font-display font-bold text-royal-950 text-sm">JOY UNIVERSITY</span>
-                <span class="block text-[9px] text-slate-600">public/sponsor-joy.png</span>
+                <span class="block text-[9px] text-slate-600">/public/sponsor-joy.png</span>
               </div>
             </div>
             <div>
@@ -461,12 +482,13 @@
             </div>
           </div>
 
+          <!-- Co-Sponsor 4 -->
           <div class="royal-card rounded-2xl p-5 text-center flex flex-col items-center justify-between">
             <div class="w-full h-24 rounded-xl bg-white p-3 flex items-center justify-center mb-4">
-              <img src="./sponsor-kishkinda.png" alt="Kishkinda University" class="max-w-full max-h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <img src="/sponsor-kishkinda.png" alt="Kishkinda University" class="max-w-full max-h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
               <div class="hidden text-center">
                 <span class="block font-display font-bold text-royal-950 text-sm">KISHKINDA UNIVERSITY</span>
-                <span class="block text-[9px] text-slate-600">public/sponsor-kishkinda.png</span>
+                <span class="block text-[9px] text-slate-600">/public/sponsor-kishkinda.png</span>
               </div>
             </div>
             <div>
@@ -486,9 +508,10 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Golden Sponsor 1: Atria University -->
           <div class="royal-card rounded-2xl p-5 flex items-center gap-4">
             <div class="w-24 h-20 rounded-xl bg-white p-2.5 flex items-center justify-center shrink-0">
-              <img src="./golden-atria.png" alt="Atria University" class="max-w-full max-h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <img src="/golden-atria.png" alt="Atria University" class="max-w-full max-h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
               <span class="hidden font-display font-extrabold text-royal-950 text-xs text-center">ATRIA<br/><span class="text-[8px] font-sans font-normal text-slate-500">360×180</span></span>
             </div>
             <div class="min-w-0">
@@ -497,9 +520,10 @@
             </div>
           </div>
 
+          <!-- Golden Sponsor 2: PBRVITS Kavali -->
           <div class="royal-card rounded-2xl p-5 flex items-center gap-4">
             <div class="w-24 h-20 rounded-xl bg-white p-2.5 flex items-center justify-center shrink-0">
-              <img src="./golden-pbrvits.png" alt="PBRVITS Kavali" class="max-w-full max-h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <img src="/golden-pbrvits.png" alt="PBRVITS Kavali" class="max-w-full max-h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
               <span class="hidden font-display font-extrabold text-royal-950 text-xs text-center">PBRVITS<br/><span class="text-[8px] font-sans font-normal text-slate-500">360×180</span></span>
             </div>
             <div class="min-w-0">
@@ -508,9 +532,10 @@
             </div>
           </div>
 
+          <!-- Golden Sponsor 3: Gokul Krishna College of Engineering -->
           <div class="royal-card rounded-2xl p-5 flex items-center gap-4">
             <div class="w-24 h-20 rounded-xl bg-white p-2.5 flex items-center justify-center shrink-0">
-              <img src="./golden-gokulkrishna.png" alt="Gokul Krishna College of Engineering" class="max-w-full max-h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <img src="/golden-gokulkrishna.png" alt="Gokul Krishna College of Engineering" class="max-w-full max-h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
               <span class="hidden font-display font-extrabold text-royal-950 text-xs text-center">GKCE<br/><span class="text-[8px] font-sans font-normal text-slate-500">360×180</span></span>
             </div>
             <div class="min-w-0">
@@ -519,9 +544,10 @@
             </div>
           </div>
 
+          <!-- Golden Sponsor 4: KSR Engineering College (Salem) -->
           <div class="royal-card rounded-2xl p-5 flex items-center gap-4">
             <div class="w-24 h-20 rounded-xl bg-white p-2.5 flex items-center justify-center shrink-0">
-              <img src="./golden-ksr.png" alt="KSR Engineering College (Salem)" class="max-w-full max-h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <img src="/golden-ksr.png" alt="KSR Engineering College (Salem)" class="max-w-full max-h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
               <span class="hidden font-display font-extrabold text-royal-950 text-xs text-center">KSR SALEM<br/><span class="text-[8px] font-sans font-normal text-slate-500">360×180</span></span>
             </div>
             <div class="min-w-0">
@@ -530,9 +556,10 @@
             </div>
           </div>
 
+          <!-- Golden Sponsor 5: AMS (Group of Educational Institutions) -->
           <div class="royal-card rounded-2xl p-5 flex items-center gap-4">
             <div class="w-24 h-20 rounded-xl bg-white p-2.5 flex items-center justify-center shrink-0">
-              <img src="./golden-ams.png" alt="AMS (Group of Educational Institutions)" class="max-w-full max-h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <img src="/golden-ams.png" alt="AMS (Group of Educational Institutions)" class="max-w-full max-h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
               <span class="hidden font-display font-extrabold text-royal-950 text-xs text-center">AMS GROUP<br/><span class="text-[8px] font-sans font-normal text-slate-500">360×180</span></span>
             </div>
             <div class="min-w-0">
@@ -541,9 +568,10 @@
             </div>
           </div>
 
+          <!-- Golden Sponsor 6: Koshys Group of Institutions -->
           <div class="royal-card rounded-2xl p-5 flex items-center gap-4">
             <div class="w-24 h-20 rounded-xl bg-white p-2.5 flex items-center justify-center shrink-0">
-              <img src="./golden-koshys.png" alt="Koshys Group of Institutions" class="max-w-full max-h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <img src="/golden-koshys.png" alt="Koshys Group of Institutions" class="max-w-full max-h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
               <span class="hidden font-display font-extrabold text-royal-950 text-xs text-center">KOSHYS<br/><span class="text-[8px] font-sans font-normal text-slate-500">360×180</span></span>
             </div>
             <div class="min-w-0">
@@ -556,7 +584,7 @@
     </div>
   </section>
 
-  <!-- STUDENT APPLICATION FORM SECTION -->
+  <!-- STUDENT APPLICATION FORM SECTION (CONNECTED TO SUPABASE) -->
   <section id="application-form" class="py-14 sm:py-20 bg-royal-900/50 border-b border-gold-500/15">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-10">
@@ -565,10 +593,12 @@
         <p class="text-slate-300 text-sm sm:text-base mt-2">Complete the form below to register your attendance for Andhra Pradesh's Biggest Student Expo — Edition 2.</p>
       </div>
 
+      <!-- Registration Form Card -->
       <div id="form-card" class="rounded-3xl p-[1.5px] bg-gradient-to-br from-gold-500/50 via-gold-500/15 to-gold-500/40 shadow-2xl">
         <div class="bg-royal-950 rounded-[22px] p-6 sm:p-10">
           <form id="student-application-form" class="space-y-5" novalidate>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <!-- Student Name -->
               <div>
                 <label for="studentName" class="block text-xs font-semibold uppercase tracking-wider text-gold-300 mb-2">Student Name <span class="text-rose-400">*</span></label>
                 <input 
@@ -581,6 +611,7 @@
                 />
               </div>
 
+              <!-- Student Phone Number -->
               <div>
                 <label for="studentPhone" class="block text-xs font-semibold uppercase tracking-wider text-gold-300 mb-2">Student Phone Number <span class="text-rose-400">*</span></label>
                 <input 
@@ -596,6 +627,7 @@
               </div>
             </div>
 
+            <!-- Address -->
             <div>
               <label for="address" class="block text-xs font-semibold uppercase tracking-wider text-gold-300 mb-2">Address <span class="text-rose-400">*</span></label>
               <input 
@@ -609,6 +641,7 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <!-- College Name -->
               <div>
                 <label for="collegeName" class="block text-xs font-semibold uppercase tracking-wider text-gold-300 mb-2">College Name <span class="text-rose-400">*</span></label>
                 <input 
@@ -621,6 +654,7 @@
                 />
               </div>
 
+              <!-- Branch -->
               <div>
                 <label for="branch" class="block text-xs font-semibold uppercase tracking-wider text-gold-300 mb-2">Branch / Stream <span class="text-rose-400">*</span></label>
                 <input 
@@ -658,7 +692,7 @@
         </div>
       </div>
 
-      <!-- Instant Confirmation Receipt -->
+      <!-- Instant Confirmation Receipt (Revealed on Submit) -->
       <div id="receipt-container" class="hidden">
         <div id="receipt-printable" class="rounded-3xl p-[2px] bg-gradient-to-br from-gold-300 via-gold-500 to-gold-700 shadow-2xl">
           <div class="bg-royal-950 rounded-[22px] p-6 sm:p-9 relative overflow-hidden">
@@ -802,16 +836,23 @@
     </div>
   </div>
 
-  <!-- INTERACTIVE SCRIPTS -->
+  <!-- INTERACTIVE SCRIPTS (SUPABASE + EXCEL EXPORT + CAROUSEL + FORM) -->
   <script>
+    // =========================================================================
+    // 1. SUPABASE CONFIGURATION
+    // Replace YOUR-PROJECT-ID with your actual Supabase Project URL from
+    // Supabase Dashboard -> Project Settings -> Data API
+    // =========================================================================
     const SUPABASE_URL = 'https://YOUR-PROJECT-ID.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_955FIrPf_XzjJEO_GzSEpA_0h1UpHJ_';
     const ADMIN_EXPORT_PIN = 'NECA2026';
 
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
+    // Initialize Lucide Icons
     lucide.createIcons();
 
+    // Mobile Menu Toggle
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     mobileMenuBtn.addEventListener('click', () => {
@@ -821,6 +862,7 @@
       link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
     });
 
+    // 4-Slide Carousel Logic with Touch Swipe Support
     const track = document.getElementById('carousel-track');
     const dots = document.querySelectorAll('.carousel-dot');
     const totalSlides = 4;
@@ -863,6 +905,7 @@
       });
     });
 
+    // Touch Swipe for Mobile Carousel
     let touchStartX = 0;
     track.addEventListener('touchstart', e => {
       touchStartX = e.changedTouches[0].screenX;
@@ -878,6 +921,7 @@
 
     startAutoSlide();
 
+    // Student Application Form Submission -> Saves to Supabase
     const form = document.getElementById('student-application-form');
     const formCard = document.getElementById('form-card');
     const formError = document.getElementById('form-error');
@@ -909,12 +953,13 @@
 
       const appId = 'NECA-ED2-' + Math.floor(1000 + Math.random() * 9000);
 
+      // Show loading state
       submitBtn.disabled = true;
       submitBtnText.textContent = 'Saving Application...';
 
       try {
         if (SUPABASE_URL.includes('YOUR-PROJECT-ID')) {
-          throw new Error('Please replace YOUR-PROJECT-ID in public/index.html with your actual Supabase Project URL.');
+          throw new Error('Please replace YOUR-PROJECT-ID in index.html with your actual Supabase Project URL.');
         }
 
         const { error } = await supabaseClient
@@ -932,6 +977,7 @@
 
         if (error) throw error;
 
+        // Populate Receipt
         document.getElementById('receipt-id').textContent = appId;
         document.getElementById('receipt-name').textContent = name;
         document.getElementById('receipt-phone').textContent = '+91 ' + phone;
@@ -957,6 +1003,9 @@
       formCard.classList.remove('hidden');
     });
 
+    // =========================================================================
+    // 2. ADMIN EXCEL (.XLSX) EXPORT FROM SUPABASE
+    // =========================================================================
     const adminModal = document.getElementById('admin-export-modal');
     const exportStatus = document.getElementById('export-status');
     const downloadExcelBtn = document.getElementById('download-excel-btn');
@@ -983,7 +1032,7 @@
       }
 
       if (SUPABASE_URL.includes('YOUR-PROJECT-ID')) {
-        exportStatus.textContent = 'Please set your SUPABASE_URL in public/index.html first.';
+        exportStatus.textContent = 'Please set your SUPABASE_URL in index.html first.';
         exportStatus.className = 'text-xs rounded-lg px-3 py-2 bg-rose-500/15 border border-rose-500/30 text-rose-300';
         exportStatus.classList.remove('hidden');
         return;
@@ -1007,6 +1056,7 @@
           return;
         }
 
+        // Format rows cleanly for Excel columns
         const excelRows = data.map((row, index) => ({
           'S.No': index + 1,
           'Application ID': row.application_id,
