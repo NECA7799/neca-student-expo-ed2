@@ -65,6 +65,11 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    #carousel-track > div {
+      flex: 0 0 100%;
+      width: 100%;
+    }
+
     .gold-gradient-text {
       background: linear-gradient(135deg, #F6E096 0%, #D4AF37 50%, #F3D478 100%);
       -webkit-background-clip: text;
@@ -196,7 +201,7 @@
             Organized by the <strong class="text-white font-semibold">National Educational Consultants Association (NECA)</strong> — connecting <strong class="text-gold-300">2,000+ Associates</strong>, <strong class="text-gold-300">150+ Universities & Colleges</strong>, and <strong class="text-gold-300">4,000+ Students</strong> for direct interaction and career guidance.
           </p>
 
-          <!-- Event Date & Venue Cards -->
+          <!-- Event Date & Interactive Venue Map Card -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-xl mx-auto lg:mx-0 pt-1">
             <div class="royal-card rounded-xl p-4 flex items-center gap-3.5 text-left">
               <div class="w-11 h-11 rounded-lg bg-gold-500/15 border border-gold-500/30 flex items-center justify-center shrink-0">
@@ -209,16 +214,23 @@
               </div>
             </div>
 
-            <div class="royal-card rounded-xl p-4 flex items-center gap-3.5 text-left">
-              <div class="w-11 h-11 rounded-lg bg-gold-500/15 border border-gold-500/30 flex items-center justify-center shrink-0">
-                <i data-lucide="map-pin" class="w-5 h-5 text-gold-400"></i>
+            <!-- Clickable Grand Venue Button -> Opens Map & Google Maps Navigation -->
+            <button id="open-venue-map-btn" type="button" class="royal-card rounded-xl p-4 flex items-center justify-between gap-3 text-left cursor-pointer group focus:outline-none focus:ring-2 focus:ring-gold-400">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-11 h-11 rounded-lg bg-gold-500/15 border border-gold-500/30 group-hover:bg-gold-500 group-hover:text-royal-950 transition-colors flex items-center justify-center shrink-0">
+                  <i data-lucide="map-pin" class="w-5 h-5 text-gold-400 group-hover:text-royal-950 transition-colors"></i>
+                </div>
+                <div class="min-w-0">
+                  <span class="block text-[11px] uppercase tracking-wider text-gold-400 font-semibold">Grand Venue</span>
+                  <span class="block text-white font-bold text-base sm:text-lg truncate">GPR Grand</span>
+                  <span class="block text-xs text-slate-400 truncate">Mini Bypass, Nellore, AP</span>
+                </div>
               </div>
-              <div>
-                <span class="block text-[11px] uppercase tracking-wider text-gold-400 font-semibold">Grand Venue</span>
-                <span class="block text-white font-bold text-base sm:text-lg">GPR Grand</span>
-                <span class="block text-xs text-slate-400">Mini Bypass, Nellore, AP</span>
-              </div>
-            </div>
+              <span class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-gold-500/15 border border-gold-500/35 text-gold-300 group-hover:bg-gold-500 group-hover:text-royal-950 text-[11px] font-bold transition-colors">
+                <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                <span>Map</span>
+              </span>
+            </button>
           </div>
 
           <!-- Key Impact Counters -->
@@ -324,11 +336,11 @@
           
           <!-- Slide 1 -->
           <div class="w-full shrink-0 relative aspect-[16/10] sm:aspect-[16/8.2] bg-royal-900">
-            <img src="/public/carousel-1.jpg" alt="Grand Entrance & Student Rush" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <img src="/public/carousel-1.png" alt="Grand Entrance & Student Rush" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
             <div class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-gradient-to-br from-royal-900 via-royal-800 to-royal-950">
               <i data-lucide="image" class="w-10 h-10 text-gold-400 mb-2"></i>
               <p class="font-display font-bold text-gold-300 text-sm sm:text-base">CAROUSEL SLIDE 1</p>
-              <p class="text-xs text-slate-300 mt-1">Place image at <code class="text-gold-400">public/carousel-1.jpg</code></p>
+              <p class="text-xs text-slate-300 mt-1">Place image at <code class="text-gold-400">public/carousel-1.png</code></p>
             </div>
             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-royal-950 via-royal-950/75 to-transparent p-4 sm:p-7">
               <span class="inline-block px-2.5 py-0.5 rounded bg-gold-500 text-royal-950 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-1.5">NECA Edition 1</span>
@@ -339,11 +351,11 @@
 
           <!-- Slide 2 -->
           <div class="w-full shrink-0 relative aspect-[16/10] sm:aspect-[16/8.2] bg-royal-900">
-            <img src="/public/carousel-2.jpg" alt="University Stalls & Interaction" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <img src="/public/carousel-2.png" alt="University Stalls & Interaction" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
             <div class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-gradient-to-br from-royal-900 via-royal-800 to-royal-950">
               <i data-lucide="image" class="w-10 h-10 text-gold-400 mb-2"></i>
               <p class="font-display font-bold text-gold-300 text-sm sm:text-base">CAROUSEL SLIDE 2</p>
-              <p class="text-xs text-slate-300 mt-1">Place image at <code class="text-gold-400">public/carousel-2.jpg</code></p>
+              <p class="text-xs text-slate-300 mt-1">Place image at <code class="text-gold-400">public/carousel-2.png</code></p>
             </div>
             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-royal-950 via-royal-950/75 to-transparent p-4 sm:p-7">
               <span class="inline-block px-2.5 py-0.5 rounded bg-gold-500 text-royal-950 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-1.5">4,000+ Student Footfall</span>
@@ -354,11 +366,11 @@
 
           <!-- Slide 3 -->
           <div class="w-full shrink-0 relative aspect-[16/10] sm:aspect-[16/8.2] bg-royal-900">
-            <img src="/public/carousel-3.jpg" alt="University Banners & Courses" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <img src="/public/carousel-3.png" alt="University Banners & Courses" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
             <div class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-gradient-to-br from-royal-900 via-royal-800 to-royal-950">
               <i data-lucide="image" class="w-10 h-10 text-gold-400 mb-2"></i>
               <p class="font-display font-bold text-gold-300 text-sm sm:text-base">CAROUSEL SLIDE 3</p>
-              <p class="text-xs text-slate-300 mt-1">Place image at <code class="text-gold-400">public/carousel-3.jpg</code></p>
+              <p class="text-xs text-slate-300 mt-1">Place image at <code class="text-gold-400">public/carousel-3.png</code></p>
             </div>
             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-royal-950 via-royal-950/75 to-transparent p-4 sm:p-7">
               <span class="inline-block px-2.5 py-0.5 rounded bg-gold-500 text-royal-950 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-1.5">150+ Institutions</span>
@@ -369,11 +381,11 @@
 
           <!-- Slide 4 -->
           <div class="w-full shrink-0 relative aspect-[16/10] sm:aspect-[16/8.2] bg-royal-900">
-            <img src="/public/carousel-4.jpg" alt="Stage Felicitation & Honours" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <img src="/public/carousel-4.png" alt="Stage Felicitation & Honours" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
             <div class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-gradient-to-br from-royal-900 via-royal-800 to-royal-950">
               <i data-lucide="image" class="w-10 h-10 text-gold-400 mb-2"></i>
               <p class="font-display font-bold text-gold-300 text-sm sm:text-base">CAROUSEL SLIDE 4</p>
-              <p class="text-xs text-slate-300 mt-1">Place image at <code class="text-gold-400">public/carousel-4.jpg</code></p>
+              <p class="text-xs text-slate-300 mt-1">Place image at <code class="text-gold-400">public/carousel-4.png</code></p>
             </div>
             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-royal-950 via-royal-950/75 to-transparent p-4 sm:p-7">
               <span class="inline-block px-2.5 py-0.5 rounded bg-gold-500 text-royal-950 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-1.5">Grand Felicitation</span>
@@ -384,11 +396,11 @@
 
           <!-- Slide 5 -->
           <div class="w-full shrink-0 relative aspect-[16/10] sm:aspect-[16/8.2] bg-royal-900">
-            <img src="/public/carousel-5.jpg" alt="Student Career Counselling" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <img src="/public/carousel-5.png" alt="Student Career Counselling" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
             <div class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-gradient-to-br from-royal-900 via-royal-800 to-royal-950">
               <i data-lucide="image" class="w-10 h-10 text-gold-400 mb-2"></i>
               <p class="font-display font-bold text-gold-300 text-sm sm:text-base">CAROUSEL SLIDE 5</p>
-              <p class="text-xs text-slate-300 mt-1">Place image at <code class="text-gold-400">public/carousel-5.jpg</code></p>
+              <p class="text-xs text-slate-300 mt-1">Place image at <code class="text-gold-400">public/carousel-5.png</code></p>
             </div>
             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-royal-950 via-royal-950/75 to-transparent p-4 sm:p-7">
               <span class="inline-block px-2.5 py-0.5 rounded bg-gold-500 text-royal-950 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-1.5">Expert Guidance</span>
@@ -399,11 +411,11 @@
 
           <!-- Slide 6 -->
           <div class="w-full shrink-0 relative aspect-[16/10] sm:aspect-[16/8.2] bg-royal-900">
-            <img src="/public/carousel-6.jpg" alt="Grand Expo Hall Panorama" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <img src="/public/carousel-6.png" alt="Grand Expo Hall Panorama" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
             <div class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-gradient-to-br from-royal-900 via-royal-800 to-royal-950">
               <i data-lucide="image" class="w-10 h-10 text-gold-400 mb-2"></i>
               <p class="font-display font-bold text-gold-300 text-sm sm:text-base">CAROUSEL SLIDE 6</p>
-              <p class="text-xs text-slate-300 mt-1">Place image at <code class="text-gold-400">public/carousel-6.jpg</code></p>
+              <p class="text-xs text-slate-300 mt-1">Place image at <code class="text-gold-400">public/carousel-6.png</code></p>
             </div>
             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-royal-950 via-royal-950/75 to-transparent p-4 sm:p-7">
               <span class="inline-block px-2.5 py-0.5 rounded bg-gold-500 text-royal-950 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-1.5">Full Venue Scale</span>
@@ -824,7 +836,7 @@
           <h4 class="font-display font-bold text-gold-400 text-xs uppercase tracking-widest">Venue Details</h4>
           <p class="text-white font-semibold flex items-start gap-2">
             <i data-lucide="map-pin" class="w-4 h-4 text-gold-400 shrink-0 mt-1"></i>
-            <span>GPR Grand, Mini Bypass Road, Nellore, Andhra Pradesh</span>
+            <span>GPR Grand Function Hall, Mini Bypass Road, Ramalinga Puram, Nellore, Andhra Pradesh 524003</span>
           </p>
           <p class="text-slate-300 flex items-center gap-2">
             <i data-lucide="calendar" class="w-4 h-4 text-gold-400 shrink-0"></i>
@@ -833,9 +845,9 @@
         </div>
 
         <div class="lg:col-span-3 flex flex-col justify-center gap-3">
-          <a href="https://www.google.com/maps/search/?api=1&query=GPR+Grand+Mini+Bypass+Nellore" target="_blank" rel="noopener noreferrer" class="gold-btn px-5 py-3.5 rounded-xl text-xs uppercase tracking-wider text-center flex items-center justify-center gap-2">
+          <a href="https://www.google.com/maps/dir/?api=1&destination=GPR+Grand+Function+Hall+Mini+Bypass+Road+Nellore+Andhra+Pradesh+524003" target="_blank" rel="noopener noreferrer" class="gold-btn px-5 py-3.5 rounded-xl text-xs uppercase tracking-wider text-center flex items-center justify-center gap-2">
             <i data-lucide="navigation" class="w-4 h-4"></i>
-            <span>Open GPR Grand in Maps</span>
+            <span>Navigate in Google Maps</span>
           </a>
           <button id="open-admin-btn" type="button" class="px-5 py-3 rounded-xl border border-gold-500/35 text-gold-300 hover:bg-gold-500/10 text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors">
             <i data-lucide="lock" class="w-4 h-4"></i>
@@ -850,6 +862,44 @@
       </div>
     </div>
   </footer>
+
+  <!-- GRAND VENUE MAP & GOOGLE MAPS NAVIGATION MODAL -->
+  <div id="venue-map-modal" class="hidden fixed inset-0 z-50 bg-royal-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="royal-card rounded-3xl max-w-2xl w-full p-5 sm:p-6 relative">
+      <button id="close-venue-map-modal" type="button" aria-label="Close venue map" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-royal-900 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="pr-10 mb-4">
+        <span class="inline-block text-[11px] font-display font-bold uppercase tracking-widest text-gold-400">Grand Venue Location</span>
+        <h3 class="font-serif font-bold text-xl sm:text-2xl text-white mt-0.5">GPR Grand Function Hall</h3>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">Mini Bypass Road, Ramalinga Puram, Nellore, Andhra Pradesh 524003</p>
+      </div>
+
+      <!-- Embedded Google Map -->
+      <div class="w-full h-64 sm:h-80 rounded-2xl overflow-hidden border border-gold-500/30 bg-royal-900 mb-4">
+        <iframe
+          title="GPR Grand Mini Bypass Nellore Map"
+          src="https://maps.google.com/maps?q=GPR%20Grand%20Function%20Hall%20Mini%20Bypass%20Road%20Nellore%20Andhra%20Pradesh&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          class="w-full h-full border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-end gap-3">
+        <a
+          href="https://www.google.com/maps/dir/?api=1&destination=GPR+Grand+Function+Hall+Mini+Bypass+Road+Nellore+Andhra+Pradesh+524003"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full sm:w-auto gold-btn px-6 py-3.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2"
+        >
+          <i data-lucide="navigation" class="w-4 h-4"></i>
+          <span>Navigate in Google Maps</span>
+        </a>
+      </div>
+    </div>
+  </div>
 
   <!-- ADMIN PASSWORD MODAL (DIRECT EXCEL DOWNLOAD ON VALID PASSWORD) -->
   <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-royal-950/85 backdrop-blur-sm flex items-center justify-center p-4">
@@ -883,7 +933,7 @@
     </div>
   </div>
 
-  <!-- INTERACTIVE SCRIPTS (SUPABASE + DIRECT EXCEL DOWNLOAD + CAROUSEL + FORM) -->
+  <!-- INTERACTIVE SCRIPTS (SUPABASE + VENUE MAP + DIRECT EXCEL DOWNLOAD + CAROUSEL + FORM) -->
   <script>
     const SUPABASE_URL = 'https://YOUR-PROJECT-ID.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_955FIrPf_XzjJEO_GzSEpA_0h1UpHJ_';
@@ -902,6 +952,20 @@
     });
     document.querySelectorAll('.mobile-nav-link').forEach(link => {
       link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Grand Venue Map Modal Toggle
+    const venueMapModal = document.getElementById('venue-map-modal');
+    document.getElementById('open-venue-map-btn').addEventListener('click', () => {
+      venueMapModal.classList.remove('hidden');
+    });
+    document.getElementById('close-venue-map-modal').addEventListener('click', () => {
+      venueMapModal.classList.add('hidden');
+    });
+    venueMapModal.addEventListener('click', (e) => {
+      if (e.target === venueMapModal) {
+        venueMapModal.classList.add('hidden');
+      }
     });
 
     // 6-Slide Carousel Logic with Touch Swipe Support
